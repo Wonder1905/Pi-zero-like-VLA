@@ -10,13 +10,10 @@ The few additions from the original Pi0 and Pi0-AR
 - The AR version uses two different tokenizers: one for text and one for actions.
 - Multi-turn interaction is supported, i.e., not only `text + visual + state -> actions`, but also `text + visual + state -> actions -> visual + state -> actions`. (Not yet supported by the small test script; will be added.)
 
-Note: This is not an exact reimplementation. There is no need for one—see existing references below:
-- Original Pi0 repository (openpi) by Physical Intelligence: `https://github.com/Physical-Intelligence/openpi`
-- LeRobot reimplementation in PyTorch: `https://github.com/huggingface/lerobot`
 
-- Still needs an adapted `generate` function.
 
-Vision-Language-Action model for robotics that processes **Text + State + Image + Actions**.
+
+
 
 ## Setup + Test
 
@@ -42,16 +39,20 @@ Outputs:
 - **Text**: Chain-of-thought before the actions themselves
 - **Actions**: Discrete tokens or continuous vectors
 
-The two operation modes:
+The two operation modes in the test script:
 - [Autoregressive (AR)](https://arxiv.org/pdf/2501.09747): Discrete action tokens, standard autoregressive generation 
 - [Flow Matching (FM)](https://arxiv.org/pdf/2410.24164v1): Continuous actions, flow-based generative modeling
 
-Both modes are in the test script, debug!
+## Notes
+
+ This is not an exact reimplementation and not the cleanest or most elegant one, but it is probably the easiest to debug. See existing references below:
+- Original Pi0 repository (openpi) by Physical Intelligence: `https://github.com/Physical-Intelligence/openpi`
+- LeRobot reimplementation in PyTorch: `https://github.com/huggingface/lerobot`
+- Other amazing repos like: Lucidrains: `https://github.com/lucidrains/pi-zero-pytorch` and allenzren's `https://github.com/allenzren/open-pi-zero`
 
 Two additional notes:
-- In in the script it is hardcoded: small_model=True, and not the pretrained Qwen model.
-- This is not the cleanest or most elegant implementation, but it is probably the easiest to debug and learn from.
-
+- small_model=True is hardcoded in the script, make it false in order to use pretrained Qwen model.
+- Still needs to push my adapted `generate` function.
 ## References
 
 - Pi0 (flow-based): https://arxiv.org/pdf/2410.24164v1

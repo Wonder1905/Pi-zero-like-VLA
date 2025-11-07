@@ -5,3 +5,10 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Virtual environment
+vla_env/
+
+# Accidental pip artifacts
+=2.0.0
+=4.40.0
