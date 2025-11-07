@@ -1,4 +1,5 @@
-## Qwen2.5-VLA
+# Qwen2.5-VLA
+
 This is a reimplementation of the Pi0 papers with a few additions ([Pi0 flow-based](https://arxiv.org/pdf/2410.24164v1), [Pi0-AR](https://arxiv.org/pdf/2501.09747)).
 
 The implementation builds directly on Qwen2.5-VL (see `https://github.com/QwenLM/Qwen2.5-VL`). This repository is for educational purposes: you can easily clone it, set up an environment, and debug on a laptop.
